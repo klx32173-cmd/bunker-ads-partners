@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BUNKER ADS &amp; PARTNERS — Крипто-Бункер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=20261214d" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Верхняя шапка в стиле «Крипто-Бункер» -->
+    <header class="top-header">
+      <div class="user-block">
+        <div class="avatar-wrap" id="userAvatar">🛡️</div>
+        <div class="user-meta">
+          <div class="user-name-row">
+            <span class="user-name" id="userName">Bunker Operative</span>
+            <span class="brand-badge">BUNKER ADS</span>
+          </div>
+          <div class="user-sub" id="userSub">ID: —</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="admin-crown-btn hidden" id="adminHeaderBtn" data-tab="admin">
+          <span>👑</span>
+          <span data-i18n="adminBtn">АДМИН</span>
+        </button>
+
+        <div class="balance-pill" id="headerBalancePill" title="Ads Credits">
+          <span class="gold-dot">✦</span>
+          <span id="headerBalanceValue">0</span>
+          <span class="currency-tag">AC</span>
+        </div>
+
+        <button type="button" class="lang-switch" id="langSwitchBtn" aria-label="Switch language">
+          <span id="langLabel">RU</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Контент активной вкладки -->
+    <main class="main-content" id="mainContent">
+
+      <!-- 1. ВКЛАДКА «КАМПАНИИ» -->
+      <section class="tab-panel active" id="tab-campaigns">
+        <div class="hero-strip">
+          <div>
+            <h1 class="panel-title" data-i18n="campTitle">Запуск трафика в «Крипто-Бункер»</h1>
+            <p class="panel-subtitle" data-i18n="campSubtitle">1 AC = 1 ₽ · 1 ⭐️ Stars = 2 AC · Серверная защита баланса</p>
+          </div>
+          <div class="rate-chip">1 ⭐️ = 2 AC</div>
+        </div>
+
+        <!-- Живые счётчики всей сети из Supabase -->
+        <div class="card" id="networkStatsCard">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Активных игроков в Бункере</div>
+              <div class="stat-value emerald-text" id="netPlayersValue">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Выполнено контрактов</div>
+              <div class="stat-value gold-text" id="netContractsValue">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Каналов в Лиге</div>
+              <div class="stat-value" id="netChannelsValue">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Выбор 1 из 4 тарифов -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-step">01</span>
+            <h2 class="card-title" data-i18n="selectTariff">Выберите формат кампании</h2>
+          </div>
+
+          <div class="tariff-grid" id="tariffGrid">
+            <button type="button" class="tariff-card active" data-tariff="tg_channel_sub">
+              <div class="tariff-top">
+                <span class="tariff-icon">📢</span>
+                <span class="tariff-price">3 AC <small>/ sub</small></span>
+              </div>
+              <div class="tariff-name" data-i18n="tariffSubName">Подписка на канал</div>
+              <div class="tariff-desc" data-i18n="tariffSubDesc">От 500 чел. · Автопроверка подписки в игре</div>
+            </button>
+
+            <button type="button" class="tariff-card" data-tariff="link_visit">
+              <div class="tariff-top">
+                <span class="tariff-icon">🔗</span>
+                <span class="tariff-price">1.5 AC <small>/ click</small></span>
+              </div>
+              <div class="tariff-name" data-i18n="tariffClickName">Переход на сайт / бота</div>
+              <div class="tariff-desc" data-i18n="tariffClickDesc">От 1 000 переходов · Трафик в заданиях</div>
+            </button>
+
+            <button type="button" class="tariff-card" data-tariff="vip_banner">
+              <div class="tariff-top">
+                <span class="tariff-icon">👑</span>
+                <span class="tariff-price gold-text">VIP Slot</span>
+              </div>
+              <div class="tariff-name" data-i18n="tariffVipName">VIP «Генеральный Партнёр»</div>
+              <div class="tariff-desc" data-i18n="tariffVipDesc">1 слот · Шапка игры + закреп в канале</div>
+            </button>
+
+            <button type="button" class="tariff-card" data-tariff="syndicate_post">
+              <div class="tariff-top">
+                <span class="tariff-icon">📡</span>
+                <span class="tariff-price">5 000 AC</span>
+              </div>
+              <div class="tariff-name" data-i18n="tariffPostName">Пост в канале Синдиката</div>
+              <div class="tariff-desc" data-i18n="tariffPostDesc">Публикация в новостном канале Синдиката</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Параметры кампании, таргетинг и аукцион -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-step">02</span>
+            <h2 class="card-title" data-i18n="campaignParams">Параметры и аукцион</h2>
+          </div>
+
+          <form id="campaignForm" class="form-stack" autocomplete="off">
+            <div class="field-group">
+              <label class="field-label" for="campTitleInput" data-i18n="fieldTitle">Заголовок карточки в игре</label>
+              <input type="text" id="campTitleInput" class="input-control" maxlength="100" placeholder="Например: Вступи в Синдикат Альфа" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="campDescInput" data-i18n="fieldDesc">Короткое описание / призыв</label>
+              <input type="text" id="campDescInput" class="input-control" maxlength="220" placeholder="Бонусы участникам и ранний доступ к рейдам" />
+            </div>
+
+            <div class="two-col" id="dynamicTargetFields">
+              <div class="field-group" id="tgChannelGroup">
+                <label class="field-label" for="campChannelInput" id="campChannelLabel">@username канала</label>
+                <input type="text" id="campChannelInput" class="input-control" placeholder="@cryptobunker_news" />
+                <select id="campChannelSelect" class="input-control hidden"></select>
+              </div>
+              <div class="field-group" id="targetUrlGroup">
+                <label class="field-label" for="campUrlInput" data-i18n="fieldUrl">Ссылка (https://... или t.me/...)</label>
+                <input type="text" id="campUrlInput" class="input-control" placeholder="https://t.me/..." />
+              </div>
+            </div>
+
+            <!-- Подключение канала прямо в форме (только для формата «Подписчики в канал») -->
+            <div class="field-group hidden" id="campChannelVerifyGroup">
+              <label class="field-label" for="campChannelVerifyInput">Подключить новый канал</label>
+              <div class="inline-form">
+                <input type="text" id="campChannelVerifyInput" class="input-control" placeholder="@username или t.me/..." />
+                <button type="button" class="secondary-btn compact-btn" id="campChannelVerifyBtn">Проверить и подключить</button>
+              </div>
+              <p class="method-desc">Реклама на подписчиков доступна только для ваших подтверждённых каналов: @CryptoBunkerGameBot должен быть администратором, чтобы игра на 100% автоматически проверяла подписку.</p>
+            </div>
+
+            <!-- Блок для объёма (Подписки / Клики) -->
+            <div class="field-group" id="volumeFieldGroup">
+              <div class="label-row">
+                <label class="field-label" for="campVolumeInput" data-i18n="fieldVolume">Объём выполнений</label>
+                <span class="hint-chip" id="minVolumeHint">Мин: 500</span>
+              </div>
+              <input type="number" id="campVolumeInput" class="input-control" min="500" step="50" value="500" />
+            </div>
+
+            <!-- Блок для VIP-слота (24ч / 3д / 7д + дата + проверка занятости) -->
+            <div class="vip-box hidden" id="vipFieldGroup">
+              <div class="field-label" data-i18n="vipPackageLabel">Пакет VIP-закрепа «Генеральный Партнёр»</div>
+              <div class="vip-pkg-row">
+                <button type="button" class="pkg-btn active" data-vip-days="1">24 часа · 10 000 AC</button>
+                <button type="button" class="pkg-btn" data-vip-days="3">3 дня · 27 000 AC</button>
+                <button type="button" class="pkg-btn" data-vip-days="7">7 дней · 55 000 AC</button>
+              </div>
+
+              <div class="vip-availability-box" id="vipAvailabilityBox">
+                <span class="status-dot"></span>
+                <span id="vipAvailabilityText">Проверка занятости слота...</span>
+              </div>
+            </div>
+
+            <!-- Таргетинг по региону и Telegram Premium (+50%) -->
+            <div class="two-col">
+              <div class="field-group">
+                <label class="field-label" for="campRegionSelect" data-i18n="fieldRegion">Регион игроков</label>
+                <select id="campRegionSelect" class="input-control">
+                  <option value="WORLD">🌍 Весь мир (World)</option>
+                  <option value="CIS">🇷🇺 СНГ (CIS)</option>
+                  <option value="EU">🇪🇺 Европа (Europe)</option>
+                  <option value="US">🇺🇸 Америка (Americas)</option>
+                  <option value="ASIA">🌏 Азия (Asia)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="campAudienceSelect" data-i18n="fieldPremium">Аудитория</label>
+                <select id="campAudienceSelect" class="input-control">
+                  <option value="all">Все игроки</option>
+                  <option value="active">Только живые игроки (+50%)</option>
+                  <option value="leveled">Только прокачанные игроки (+50%)</option>
+                  <option value="premium">Только Telegram Premium (+50%)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Дата и время старта / бронирования -->
+            <div class="field-group" id="scheduleFieldGroup">
+              <div class="label-row">
+                <label class="field-label" for="campScheduleInput" id="scheduleLabel" data-i18n="scheduleLabel">Дата и время запуска</label>
+                <span class="hint-chip" id="scheduleHint">Сразу после оплаты</span>
+              </div>
+              <label class="toggle-card" for="campStartNowCheck" id="startNowToggle">
+                <input type="checkbox" id="campStartNowCheck" checked />
+                <span class="toggle-text">
+                  <strong data-i18n="startNowTitle">Сразу после оплаты</strong>
+                  <small class="gold-text" data-i18n="startNowSub">Задание появится в игре мгновенно</small>
+                </span>
+              </label>
+              <input type="datetime-local" id="campScheduleInput" class="input-control top-gap-sm hidden" />
+            </div>
+
+            <!-- Аукцион за 1-е место (+10% .. +100%) -->
+            <div class="auction-box">
+              <div class="label-row">
+                <span class="field-label" data-i18n="auctionTitle">Аукцион за 1-е место в списке заданий</span>
+                <span class="auction-badge" id="bidBoostBadge">+0% (x1.00)</span>
+              </div>
+              <input type="range" id="bidBoostRange" class="range-control" min="0" max="100" step="10" value="0" />
+              <div class="range-scale">
+                <span>Старт (x1.0)</span>
+                <span>+50% (x1.5)</span>
+                <span>ТОП-1 +100% (x2.0)</span>
+              </div>
+            </div>
+
+            <!-- Токен erid (опционально) -->
+            <div class="field-group">
+              <label class="field-label" for="campEridInput" data-i18n="fieldErid">Рекламный токен erid (опционально, для РФ)</label>
+              <input type="text" id="campEridInput" class="input-control" maxlength="80" placeholder="Например: 2Vtzqv..." />
+            </div>
+
+            <!-- Живой предпросмотр внутри «Крипто-Бункера» -->
+            <div class="preview-wrapper">
+              <div class="preview-header">
+                <span data-i18n="livePreview">Живой предпросмотр в «Крипто-Бункер»</span>
+                <span class="preview-tag" id="previewSortTag">bid_multiplier: 1.00</span>
+              </div>
+              <div id="livePreviewContainer"></div>
+            </div>
+
+            <!-- Загрузка витрины контрактов в игре -->
+            <div class="vip-availability-box" id="showcaseBox">
+              <span class="status-dot"></span>
+              <span id="showcaseText">Витрина игры: загрузка…</span>
+            </div>
+            <div class="progress-track" id="showcaseTrack">
+              <div class="progress-fill" id="showcaseFill" style="width:0%"></div>
+            </div>
+
+            <!-- Итоговая смета и кнопка запуска -->
+            <div class="summary-bar">
+              <div>
+                <div class="summary-label" data-i18n="totalToPay">К списанию с баланса AC</div>
+                <div class="summary-value gold-text" id="totalCostDisplay">1 500 AC</div>
+              </div>
+              <div class="summary-right">
+                <div class="summary-unit" id="unitPriceDisplay">3.00 AC / ед.</div>
+                <div class="summary-bal" id="availableBalHint">Доступно: 0 AC</div>
+              </div>
+            </div>
+
+            <button type="submit" class="primary-btn" id="launchCampaignBtn" data-i18n="launchCampaignBtn">
+              Запустить кампанию
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 2. ВКЛАДКА «ЛИГА СИНДИКАТОВ» -->
+      <section class="tab-panel" id="tab-league">
+        <div class="hero-strip">
+          <div>
+            <h1 class="panel-title" data-i18n="leagueTitle">Лига Синдикатов и Партнёрка</h1>
+            <p class="panel-subtitle" data-i18n="leagueSubtitle">Подключите канал и получайте 10% → 15% → 20% в AC с оборота</p>
+          </div>
+          <span class="emerald-chip">10% → 20% AC</span>
+        </div>
+
+        <!-- Подключение канала с двойной проверкой -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-step">01</span>
+            <h2 class="card-title" data-i18n="connectChannelTitle">Подключение канала в Лигу Синдикатов</h2>
+          </div>
+
+          <ol class="guide-steps">
+            <li data-i18n="guideStep1">Добавьте бота <strong>@CryptoBunkerGameBot</strong> в администраторы канала с правом просмотра участников.</li>
+            <li data-i18n="guideStep2">Введите <strong>@username</strong> канала и нажмите «Проверить и подключить в Лигу». Сервер проверит права бота и ваши права владельца/админа.</li>
+          </ol>
+
+          <div class="inline-form">
+            <input type="text" id="channelUsernameInput" class="input-control" placeholder="@your_syndicate_channel" />
+            <button type="button" class="primary-btn compact-btn" id="verifyChannelBtn" data-i18n="verifyChannelBtn">
+              Проверить и подключить в Лигу
+            </button>
+          </div>
+        </div>
+
+        <!-- Кабинет подключённого канала -->
+        <div class="card" id="partnerChannelCard">
+          <div class="card-header">
+            <span class="card-step gold">★</span>
+            <h2 class="card-title" id="partnerChannelTitle" data-i18n="partnerCabinetTitle">Кабинет канала Синдиката</h2>
+          </div>
+
+          <div id="noChannelNotice" class="empty-state" data-i18n="noChannelYet">
+            Канал ещё не подключён. Пройдите проверку выше, чтобы попасть в рейтинг Лиги и получить партнёрскую ссылку.
+          </div>
+
+          <div id="connectedChannelStats" class="hidden">
+            <div class="top3-banner hidden" id="top3Badge">
+              🏆 <span data-i18n="top3ActiveBadge">ТОП-3 ЛИГИ: Бесплатный трафик из Заданий игры активен!</span>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-label" data-i18n="leagueRankLabel">Место в Лиге</div>
+                <div class="stat-value emerald-text" id="chRankValue">#—</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label" data-i18n="membersLabel">Участников</div>
+                <div class="stat-value" id="chMembersValue">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label" data-i18n="teamIncomeLabel">Доход команды / ч</div>
+                <div class="stat-value gold-text" id="chIncomeHourValue">0 ◈/ч</div>
+              </div>
+            </div>
+
+            <div class="referral-box">
+              <div class="field-label" data-i18n="partnerLinkLabel">Партнёрская ссылка для постов</div>
+              <div class="copy-row">
+                <input type="text" id="partnerInviteLinkInput" class="input-control mono-input" readonly />
+                <button type="button" class="secondary-btn" id="copyInviteLinkBtn" data-i18n="copyBtn">Копировать</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Прогрессивная шкала 10% -> 15% -> 20% и вывод бонуса в AC -->
+          <div class="partner-tier-box">
+            <div class="tier-top-row">
+              <div>
+                <div class="field-label" data-i18n="partnerRateLabel">Текущая партнёрская ставка</div>
+                <div class="tier-rate gold-text" id="partnerRateDisplay">10% · Уровень 1 (Старт)</div>
+              </div>
+              <div class="right-align">
+                <div class="field-label" data-i18n="partnerTurnoverLabel">Суммарный оборот</div>
+                <div class="tier-turnover" id="partnerTurnoverDisplay">0 / 15 000 AC</div>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill gold-fill" id="partnerTierProgressBar" style="width: 0%"></div>
+            </div>
+            <div class="tier-next-text" id="partnerNextTierHint">До 15% осталось: 15 000 AC</div>
+
+            <div class="claim-row">
+              <div>
+                <div class="field-label" data-i18n="claimableBonusLabel">Доступно к переводу на баланс AC</div>
+                <div class="claimable-amount emerald-text" id="claimableBonusValue">0.00 AC</div>
+              </div>
+              <button type="button" class="gold-btn" id="claimPartnerBonusBtn" data-i18n="claimBonusBtn">
+                Перевести на рекламный баланс AC
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ВКЛАДКА «МОИ ЗАКАЗЫ» -->
+      <section class="tab-panel" id="tab-orders">
+        <div class="hero-strip">
+          <div>
+            <h1 class="panel-title" data-i18n="ordersTitle">Мои кампании и статистика</h1>
+            <p class="panel-subtitle" data-i18n="ordersSubtitle">Живой счётчик из «Крипто-Бункера» и возврат остатка AC</p>
+          </div>
+          <button type="button" class="secondary-btn small-btn" id="refreshOrdersBtn" data-i18n="refreshBtn">Обновить</button>
+        </div>
+
+        <!-- Общая статистика за всё время -->
+        <div class="card" id="ordersSummaryCard">
+          <div class="field-label">Общая статистика за всё время</div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Привлечено подписчиков</div>
+              <div class="stat-value emerald-text" id="sumSubs">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Получено переходов</div>
+              <div class="stat-value emerald-text" id="sumClicks">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Потрачено AC</div>
+              <div class="stat-value gold-text" id="sumSpent">0</div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Запущено кампаний</div>
+              <div class="stat-value" id="sumCampaigns">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Активно сейчас</div>
+              <div class="stat-value emerald-text" id="sumActive">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">В очереди</div>
+              <div class="stat-value gold-text" id="sumQueued">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ordersListContainer" class="stack-list"></div>
+      </section>
+
+      <!-- 4. ВКЛАДКА «БАЛАНС» -->
+      <section class="tab-panel" id="tab-balance">
+        <div class="hero-strip">
+          <div>
+            <h1 class="panel-title" data-i18n="balanceTitle">Пополнение баланса AC</h1>
+            <p class="panel-subtitle" data-i18n="balanceSubtitle">Бонусы за объём: +5% от 5 000, +10% от 15 000, +15% от 50 000 AC</p>
+          </div>
+          <div class="balance-pill large">
+            <span class="gold-dot">✦</span>
+            <span id="balanceTabAmount">0</span>
+            <span class="currency-tag">AC</span>
+          </div>
+        </div>
+
+        <!-- Пакеты пополнения с бонусами -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-step">01</span>
+            <h2 class="card-title" data-i18n="choosePackageTitle">Выберите пакет или введите сумму AC</h2>
+          </div>
+
+          <div class="packages-grid" id="depositPackagesGrid">
+            <button type="button" class="deposit-pkg active" data-ac="500">
+              <span class="pkg-main">500 AC</span>
+              <span class="pkg-sub">500 ₽ · 250 ⭐️</span>
+            </button>
+            <button type="button" class="deposit-pkg" data-ac="1500">
+              <span class="pkg-main">1 500 AC</span>
+              <span class="pkg-sub">1 500 ₽ · 750 ⭐️</span>
+            </button>
+            <button type="button" class="deposit-pkg" data-ac="5000">
+              <span class="pkg-main">5 000 AC</span>
+              <span class="pkg-bonus">+5% бонус</span>
+            </button>
+            <button type="button" class="deposit-pkg" data-ac="15000">
+              <span class="pkg-main">15 000 AC</span>
+              <span class="pkg-bonus">+10% бонус</span>
+            </button>
+            <button type="button" class="deposit-pkg" data-ac="50000">
+              <span class="pkg-main">50 000 AC</span>
+              <span class="pkg-bonus">+15% бонус</span>
+            </button>
+          </div>
+
+          <div class="field-group top-gap">
+            <label class="field-label" for="customDepositAcInput" data-i18n="customAmountLabel">Произвольная сумма (AC, от 100)</label>
+            <input type="number" id="customDepositAcInput" class="input-control" min="100" step="100" value="500" />
+          </div>
+
+          <div class="calc-banner">
+            <div>
+              <div class="field-label" data-i18n="youWillReceive">Итого к зачислению с бонусом</div>
+              <div class="calc-total gold-text" id="depositTotalPreview">500 AC</div>
+            </div>
+            <div class="right-align">
+              <div class="field-label" id="depositBonusBadge">+0% бонус (0 AC)</div>
+              <div class="field-label" id="depositStarsEquiv">≈ 250 ⭐️ / 500 ₽</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 способа оплаты -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-step">02</span>
+            <h2 class="card-title" data-i18n="paymentMethodTitle">Способ оплаты</h2>
+          </div>
+
+          <div class="method-tabs" id="paymentMethodTabs">
+            <button type="button" class="method-tab active" data-method="stars">⭐️ Telegram Stars</button>
+            <button type="button" class="method-tab" data-method="sbp">💳 СБП / Карта (₽)</button>
+            <button type="button" class="method-tab" data-method="crypto">💎 TON</button>
+          </div>
+
+          <!-- Метод 1: Telegram Stars -->
+          <div class="method-panel active" id="method-stars">
+            <p class="method-desc" data-i18n="starsDesc">
+              Мгновенное выставление официального счёта в Telegram Stars (1 ⭐️ = 2 AC). Начисление происходит автоматически после подтверждения платежа сервером.
+            </p>
+            <button type="button" class="primary-btn" id="payStarsBtn" data-i18n="payStarsBtn">
+              Оплатить через Telegram Stars
+            </button>
+          </div>
+
+          <!-- Метод 2: СБП / Карта (Robokassa) -->
+          <div class="method-panel" id="method-sbp">
+            <div class="requisites-box" id="sbpNotice">
+              <div class="field-label">💳 СБП / Карта (₽)</div>
+              <p class="method-desc" data-i18n="gatewayNotice">Шлюз СБП / Карты проходит финальную модерацию, сейчас доступна оплата через Telegram Stars и TON.</p>
+            </div>
+            <div id="sbpPayBox" class="hidden">
+              <p class="method-desc">1 AC = 1 ₽. Оплата откроется на защищённой странице Robokassa (СБП и карты РФ). AC и бонусы начислятся автоматически после подтверждения платежа.</p>
+              <div class="item-actions">
+                <button type="button" class="primary-btn" id="paySbpBtn">💳 Оплата по СБП / Картой РФ (Robokassa)</button>
+              </div>
+            </div>
+            <button type="button" class="secondary-btn" id="payStarsFromSbpBtn" data-i18n="payStarsBtn">Оплатить через Telegram Stars</button>
+          </div>
+
+          <!-- Метод 3: TON (Tonkeeper / любой TON-кошелёк) -->
+          <div class="method-panel" id="method-crypto">
+            <p class="method-desc">Курс фиксируется сервером в момент создания платежа. Переведите точную сумму с обязательным комментарием (memo) — AC начислятся после проверки перевода.</p>
+            <button type="button" class="gold-btn full-width" id="createTonBtn">Создать платёж в TON</button>
+            <div id="tonPaymentBox" class="requisites-box hidden">
+              <div class="field-label">Сумма к оплате</div>
+              <div class="stat-value gold-text" id="tonAmountText">—</div>
+              <div class="field-label top-gap">Адрес кошелька</div>
+              <div class="inline-form">
+                <input type="text" id="tonAddressInput" class="input-control" readonly />
+                <button type="button" class="secondary-btn compact-btn" id="copyTonAddressBtn">Копировать</button>
+              </div>
+              <div class="field-label top-gap">Комментарий (memo) — обязателен</div>
+              <div class="inline-form">
+                <input type="text" id="tonMemoInput" class="input-control" readonly />
+                <button type="button" class="secondary-btn compact-btn" id="copyTonMemoBtn">Копировать</button>
+              </div>
+              <div class="item-actions top-gap">
+                <button type="button" class="primary-btn" id="openTonLinkBtn">Оплатить в Tonkeeper</button>
+                <button type="button" class="secondary-btn" id="verifyTonBtn">Проверить перевод</button>
+              </div>
+              <p class="method-desc" id="tonStatusText"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- История пополнений пользователя -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-step">03</span>
+            <h2 class="card-title" data-i18n="depositsHistoryTitle">История заявок на пополнение</h2>
+          </div>
+          <div id="myDepositsList" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. СЕКРЕТНАЯ АДМИН-ПАНЕЛЬ (доступ подтверждает сервер по initData) -->
+      <section class="tab-panel" id="tab-admin">
+        <div class="hero-strip">
+          <div>
+            <h1 class="panel-title gold-text">👑 АДМИН-ЦЕНТР BUNKER ADS</h1>
+            <p class="panel-subtitle">Доступ только для владельца · проверка подписи на сервере</p>
+          </div>
+          <button type="button" class="secondary-btn small-btn" id="refreshAdminBtn">Обновить</button>
+        </div>
+
+        <div class="admin-subtabs" id="adminSubtabs">
+          <button type="button" class="admin-subtab active" data-subtab="deposits">1. Заявки (СБП / Crypto)</button>
+          <button type="button" class="admin-subtab" data-subtab="moderation">2. Модерация кампаний</button>
+          <button type="button" class="admin-subtab" data-subtab="analytics">3. Касса и аналитика</button>
+          <button type="button" class="admin-subtab" data-subtab="balance">4. Баланс AC</button>
+          <button type="button" class="admin-subtab" data-subtab="campaigns">5. Все кампании</button>
+          <button type="button" class="admin-subtab" data-subtab="vip">6. VIP и посты</button>
+          <button type="button" class="admin-subtab" data-subtab="publish">7. Запуск от админа</button>
+        </div>
+
+        <div id="adminSubpanel-deposits" class="admin-subpanel active">
+          <div id="adminDepositsList" class="stack-list"></div>
+        </div>
+
+        <div id="adminSubpanel-moderation" class="admin-subpanel">
+          <div id="adminOrdersList" class="stack-list"></div>
+        </div>
+
+        <div id="adminSubpanel-analytics" class="admin-subpanel">
+          <div id="adminAnalyticsContainer" class="stack-list"></div>
+        </div>
+
+        <div id="adminSubpanel-balance" class="admin-subpanel">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-step gold">AC</span>
+              <h2 class="card-title">Ручное начисление / списание AC</h2>
+            </div>
+            <div class="form-stack">
+              <div class="field-group">
+                <label class="field-label" for="adminUserIdInput">Telegram ID или @username</label>
+                <div class="inline-form">
+                  <input type="text" id="adminUserIdInput" class="input-control" placeholder="123456789 или @username" autocomplete="off" />
+                  <button type="button" class="secondary-btn compact-btn" id="adminLookupBtn">Найти</button>
+                </div>
+              </div>
+              <div id="adminUserInfo" class="method-desc"></div>
+              <div class="two-col">
+                <div class="field-group">
+                  <label class="field-label" for="adminAmountInput">Сумма AC</label>
+                  <input type="number" id="adminAmountInput" class="input-control" min="1" step="1" placeholder="1000" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="adminNoteInput">Комментарий</label>
+                  <input type="text" id="adminNoteInput" class="input-control" maxlength="150" placeholder="Причина корректировки" />
+                </div>
+              </div>
+              <div class="item-actions">
+                <button type="button" class="gold-btn" id="adminAddBtn">+ Начислить AC</button>
+                <button type="button" class="danger-btn" id="adminSubBtn">− Списать AC</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminSubpanel-publish" class="admin-subpanel">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-step gold">★</span>
+              <h2 class="card-title">Бесплатный запуск от админа</h2>
+            </div>
+            <div class="form-stack">
+              <div class="field-group">
+                <label class="field-label" for="adminPubType">Тип</label>
+                <select id="adminPubType" class="input-control">
+                  <option value="tg_channel_sub">Подписка на канал</option>
+                  <option value="link_visit">Переход по ссылке</option>
+                  <option value="vip_banner">VIP-баннер на главную</option>
+                  <option value="syndicate_post">Пост в канале Синдиката</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="adminPubTitleInput">Заголовок</label>
+                <input type="text" id="adminPubTitleInput" class="input-control" maxlength="100" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="adminPubDescInput">Описание</label>
+                <input type="text" id="adminPubDescInput" class="input-control" maxlength="250" />
+              </div>
+              <div class="field-group" id="adminPubChannelGroup">
+                <label class="field-label" for="adminPubChannelInput">@username канала (бот — администратор)</label>
+                <input type="text" id="adminPubChannelInput" class="input-control" placeholder="@cryptobunker_news" />
+              </div>
+              <div class="field-group" id="adminPubUrlGroup">
+                <label class="field-label" for="adminPubUrlInput">Ссылка</label>
+                <input type="text" id="adminPubUrlInput" class="input-control" placeholder="https://... или t.me/..." />
+              </div>
+              <div class="two-col">
+                <div class="field-group" id="adminPubCountGroup">
+                  <label class="field-label" for="adminPubCountInput" id="adminPubCountLabel">Количество выполнений</label>
+                  <input type="number" id="adminPubCountInput" class="input-control" min="1" value="100" />
+                </div>
+                <div class="field-group" id="adminPubRewardGroup">
+                  <label class="field-label" for="adminPubRewardInput">Награда игроку (◈)</label>
+                  <input type="number" id="adminPubRewardInput" class="input-control" min="1" value="3000" />
+                </div>
+              </div>
+              <div class="field-group" id="adminPubBidGroup">
+                <label class="field-label" for="adminPubBidInput">Ставка аукциона (bid_multiplier, 1–10)</label>
+                <input type="number" id="adminPubBidInput" class="input-control" min="1" max="10" step="0.1" value="1" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="adminPubStartInput">Дата и время запуска</label>
+                <label class="toggle-card" for="adminPubNow" id="adminPubNowToggle">
+                  <input type="checkbox" id="adminPubNow" checked />
+                  <span class="toggle-text">
+                    <strong>Сразу после публикации</strong>
+                    <small class="gold-text">Без списания AC</small>
+                  </span>
+                </label>
+                <input type="datetime-local" id="adminPubStartInput" class="input-control top-gap-sm hidden" />
+              </div>
+              <button type="button" class="gold-btn full-width" id="adminPubBtn">Опубликовать в игру бесплатно</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminSubpanel-campaigns" class="admin-subpanel">
+          <div id="adminAllOrdersList" class="stack-list"></div>
+        </div>
+
+        <div id="adminSubpanel-vip" class="admin-subpanel">
+          <div class="field-label top-gap">VIP-слоты</div>
+          <div id="adminVipList" class="stack-list"></div>
+          <div class="field-label top-gap">Посты в канале Синдиката</div>
+          <div id="adminPostsList" class="stack-list"></div>
+        </div>
+      </section>
+
+      <div style="text-align:center;padding:14px 0 8px;">
+        <button type="button" data-open-legal style="background:none;border:none;color:#cbd5e1;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 10px;">📜 Правила и соглашения / Реквизиты Исполнителя</button>
+      </div>
+
+    </main>
+
+    <!-- Закреплённая нижняя панель навигации (4 главные вкладки) -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button type="button" class="nav-item active" data-tab="campaigns">
+        <span class="nav-icon">🚀</span>
+        <span class="nav-label" data-i18n="navCampaigns">Кампании</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="league">
+        <span class="nav-icon">🛡️</span>
+        <span class="nav-label" data-i18n="navLeague">Лига</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="orders">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label" data-i18n="navOrders">Заказы</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="balance">
+        <span class="nav-icon">💰</span>
+        <span class="nav-label" data-i18n="navBalance">Баланс</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Тост-уведомления -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="./app.js?v=20261214d"></script>
+</body>
+</html>

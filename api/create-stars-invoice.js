@@ -1,6 +1,7 @@
 import {
   calcDepositBonusPercent,
   ensureAdvertiserRow,
+  getBotToken,
   getSupabaseAdmin,
   parseBody,
   verifyTelegramInitData,
@@ -48,7 +49,7 @@ export default async function handler(req, res) {
       .single();
     if (depErr) throw depErr;
 
-    const botToken = (process.env.BOT_TOKEN || '').trim();
+    const botToken = getBotToken();
     // Лимит Telegram на payload — 128 байт, поэтому только id заявки; суммы вебхук берёт из БД
     const payload = JSON.stringify({ d: depositRow.id });
 

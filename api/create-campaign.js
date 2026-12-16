@@ -29,10 +29,10 @@ function sanitizeUrl(raw) {
   let u = String(raw || '').trim();
   if (!u) return '';
   if (/^(t\.me|telegram\.me)\//i.test(u)) u = `https://${u}`;
-  if (!/^https?:\/\//i.test(u)) throw new Error('INVALID_TARGET_URL');
+  if (!/^https:\/\//i.test(u)) throw new Error('INVALID_TARGET_URL');
   try {
     const parsed = new URL(u);
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') throw new Error('x');
+    if (parsed.protocol !== 'https:') throw new Error('x');
     return parsed.toString().slice(0, 500);
   } catch (_) {
     throw new Error('INVALID_TARGET_URL');

@@ -38,7 +38,7 @@ export default async function handler(req, res) {
   }
 
   const expectedSecret = (process.env.TELEGRAM_WEBHOOK_SECRET || '').trim();
-  if (expectedSecret && req.headers['x-telegram-bot-api-secret-token'] !== expectedSecret) {
+  if (!expectedSecret || req.headers['x-telegram-bot-api-secret-token'] !== expectedSecret) {
     return res.status(401).json({ ok: false, error: 'INVALID_WEBHOOK_SECRET' });
   }
 

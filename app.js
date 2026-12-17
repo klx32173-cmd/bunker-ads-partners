@@ -1001,6 +1001,11 @@
     const bal = Number(state.advertiser.ads_balance || 0);
     $('headerBalanceValue').textContent = fmtNum(bal);
     $('balanceTabAmount').textContent = fmtNum(bal);
+    const refCount = Number(state.advertiser.ref_count || 0);
+    const refEarned = fmtNum(Number(state.advertiser.ref_ac_earned || 0));
+    $('refRewardStats').textContent = state.lang === 'ru'
+      ? `Рефералов: ${refCount} · Получено: ${refEarned} AC`
+      : `Referrals: ${refCount} · Earned: ${refEarned} AC`;
     updateCampaignCalcAndPreview();
   }
 

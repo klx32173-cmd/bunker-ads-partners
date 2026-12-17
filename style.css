@@ -1187,3 +1187,13 @@ header,
 .top-bar {
   padding-top: var(--header-top-offset, 14px) !important;
 }
+
+/* Robokassa: режим ожидания активации */
+#paySbpBtn.is-soon { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+#paySbpBtn.is-soon:active { transform: none; }
+.soon-badge {
+  display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 999px;
+  background: #fbbf24; color: #1a1204; font-size: 10px; font-weight: 800;
+  letter-spacing: 0.06em; vertical-align: middle;
+}
+.soon-badge.hidden { display: none; }

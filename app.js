@@ -3,6 +3,14 @@
 
   const tg = window.Telegram?.WebApp;
 
+  // Единый формат юзернейма: строго один «@» (пустое значение остаётся пустым)
+  function formatUsername(raw) {
+    const name = String(raw ?? '').trim().replace(/^@+/, '');
+    return name ? '@' + name : '';
+  }
+  // Убирает «@@» внутри произвольного текста (заголовки и описания старых записей)
+  const singleAt = (text) => String(text ?? '').replace(/@{2,}/g, '@');
+
   // Верхний отступ шапки под системные кнопки Telegram («Закрыть», «⋯») в полноэкранном режиме.
   // Единственный источник правды — CSS-переменная --header-top-offset (её читает .top-header в style.css).
   const BUILD = '20261214-fs3';
@@ -298,6 +306,8 @@
   }
 
   const DAY_MS = 86400000;
+  // true — оплата картой/СБП в режиме ожидания. После активации магазина Robokassa поставить false.
+  const ROBOKASSA_SOON = true;
   const $ = (id) => document.getElementById(id);
 
   const state = {
@@ -366,6 +376,7 @@
       CLAIM_CONFLICT_RETRY: 'Баланс обновляется, повторите действие',
       TELEGRAM_INVOICE_FAILED: 'Не удалось создать счёт Telegram Stars',
       CHANNEL_NOT_VERIFIED: 'Сначала подключите и подтвердите канал (бот должен быть администратором)',
+      USER_NOT_FOUND: 'Пользователь с таким Telegram ID не найден',
       USERNAME_NOT_FOUND: 'Пользователь с таким @username не найден — укажите Telegram ID',
       INVALID_REWARD: 'Укажите награду игроку (от 1 ◈)',
       INVALID_CAMPAIGN_TYPE: 'Выберите тип задания',
@@ -408,6 +419,7 @@
       CLAIM_CONFLICT_RETRY: 'Balance is updating, try again',
       TELEGRAM_INVOICE_FAILED: 'Could not create a Telegram Stars invoice',
       CHANNEL_NOT_VERIFIED: 'Connect and verify the channel first (the bot must be an admin)',
+      USER_NOT_FOUND: 'No user with this Telegram ID',
       USERNAME_NOT_FOUND: 'No user with this @username — use the Telegram ID',
       INVALID_REWARD: 'Enter the player reward (from 1 ◈)',
       INVALID_CAMPAIGN_TYPE: 'Choose a task type',
@@ -535,7 +547,7 @@
     if (tgUser) {
       const displayName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || `User #${tgUser.id}`;
       nameEl.textContent = displayName;
-      subEl.textContent = tgUser.username ? `@${tgUser.username} · ID ${tgUser.id}` : `ID ${tgUser.id}`;
+      subEl.textContent = tgUser.username ? `${formatUsername(tgUser.username)} · ID ${tgUser.id}` : `ID ${tgUser.id}`;
       if (tgUser.photo_url) {
         avatarEl.innerHTML = `<img src="${escapeHtml(tgUser.photo_url)}" alt="" />`;
       } else {
@@ -866,7 +878,7 @@
     sel.innerHTML = chans
       .map(
         (c) =>
-          `<option value="${escapeHtml(c.channel_username)}">@${escapeHtml(c.channel_username)} · ${fmtNum(c.members_count || 0)} уч.</option>`
+          `<option value="${escapeHtml(c.channel_username)}">${escapeHtml(formatUsername(c.channel_username))} · ${fmtNum(c.members_count || 0)} уч.</option>`
       )
       .join('');
     if (prev && chans.some((c) => c.channel_username === prev)) sel.value = prev;
@@ -965,7 +977,7 @@
       noCh.classList.add('hidden');
       statsBox.classList.remove('hidden');
       $('partnerChannelTitle').textContent =
-        `${state.channel.channel_title || state.channel.channel_username} (@${state.channel.channel_username})`;
+        `${singleAt(state.channel.channel_title) || formatUsername(state.channel.channel_username)} (${formatUsername(state.channel.channel_username)})`;
       const rankNum = state.channelRank || '—';
       $('chRankValue').textContent = rankNum === '—' ? '#—' : `#${rankNum}`;
       $('chMembersValue').textContent = fmtNum(state.channel.members_count || 0);
@@ -1070,7 +1082,7 @@
     const sched = getScheduledStart();
     const title = $('campTitleInput').value.trim();
     const description = $('campDescInput').value.trim();
-    const tgChannel = state.tariff === 'tg_channel_sub' ? $('campChannelSelect').value : $('campChannelInput').value.trim();
+    const tgChannel = state.tariff === 'tg_channel_sub' ? $('campChannelSelect').value : formatUsername($('campChannelInput').value);
     const targetUrl = $('campUrlInput').value.trim();
     const erid = $('campEridInput').value.trim();
 
@@ -1254,12 +1266,25 @@
   }
 
   function renderPaymentMethods() {
-    const on = state.gateways?.robokassa !== false;
+    const on = ROBOKASSA_SOON || state.gateways?.robokassa !== false;
     $('sbpNotice')?.classList.toggle('hidden', on);
     $('sbpPayBox')?.classList.toggle('hidden', !on);
+    const btn = $('paySbpBtn');
+    btn?.classList.toggle('is-soon', ROBOKASSA_SOON);
+    btn?.setAttribute('aria-disabled', String(ROBOKASSA_SOON));
+    $('paySbpSoonBadge')?.classList.toggle('hidden', !ROBOKASSA_SOON);
   }
 
   async function handlePayRobokassa() {
+    if (ROBOKASSA_SOON) {
+      showToast(
+        state.lang === 'ru'
+          ? 'Оплата картой и СБП проходит финальную активацию — используйте Telegram Stars или пополнение через менеджера'
+          : 'Card and SBP payments are in final activation — use Telegram Stars or top up via the manager',
+        'info'
+      );
+      return;
+    }
     const btn = $('paySbpBtn');
     if (btn) btn.disabled = true;
     try {
@@ -1405,7 +1430,7 @@
         return `
           <div class="item-card">
             <div class="item-top">
-              <div class="item-title">${escapeHtml(o.title)}</div>
+              <div class="item-title">${escapeHtml(singleAt(o.title))}</div>
               <span class="status-pill status-${escapeHtml(o.status)}">${escapeHtml(pillText)}</span>
             </div>
             <div class="item-meta">
@@ -1536,7 +1561,7 @@
     return `
       <div class="item-card">
         <div class="item-top">
-          <div class="item-title">${escapeHtml(o.title)}</div>
+          <div class="item-title">${escapeHtml(singleAt(o.title))}</div>
           <span class="status-pill status-${escapeHtml(o.status)}">${escapeHtml(statusText(o.status))}</span>
         </div>
         <div class="item-meta">
@@ -1546,7 +1571,7 @@
           <span>🌍 ${escapeHtml(o.region || 'WORLD')}</span>
           ${isTask ? `<span>${fmtNum(o.completed_count || 0)} / ${fmtNum(target)}</span>` : ''}
           ${o.scheduled_at ? `<span>🕒 ${fmtDateTime(o.scheduled_at)}</span>` : ''}
-          ${o.tg_channel ? `<span>${escapeHtml(o.tg_channel)}</span>` : ''}
+          ${o.tg_channel ? `<span>${escapeHtml(formatUsername(o.tg_channel))}</span>` : ''}
           ${o.target_url ? `<span>${escapeHtml(o.target_url)}</span>` : ''}
         </div>
         ${adminOrderButtons(o)}
@@ -1593,14 +1618,14 @@
             (o) => `
               <div class="item-card">
                 <div class="item-top">
-                  <div class="item-title">${escapeHtml(o.title)}</div>
+                  <div class="item-title">${escapeHtml(singleAt(o.title))}</div>
                   <span class="status-pill status-pending_moderation">Модерация</span>
                 </div>
                 <div class="item-meta">
                   <span>Тип: ${escapeHtml(o.campaign_type)}</span>
                   <span>Бюджет: ${fmtNum(o.total_cost_ac)} AC</span>
                   <span>🌍 ${escapeHtml(o.region)}</span>
-                  ${o.tg_channel ? `<span>Канал: ${escapeHtml(o.tg_channel)}</span>` : ''}
+                  ${o.tg_channel ? `<span>Канал: ${escapeHtml(formatUsername(o.tg_channel))}</span>` : ''}
                   ${o.target_url ? `<span>URL: ${escapeHtml(o.target_url)}</span>` : ''}
                 </div>
                 <div class="item-actions">
@@ -1663,7 +1688,7 @@
             return `
               <div class="item-card">
                 <div class="item-top">
-                  <div class="item-title">${escapeHtml(b.title)}</div>
+                  <div class="item-title">${escapeHtml(singleAt(b.title))}</div>
                   <span class="status-pill status-${live ? 'active' : 'stopped'}">${live ? 'Активен' : 'Снят'}</span>
                 </div>
                 <div class="item-meta">
@@ -1707,30 +1732,39 @@
       info.textContent = `ID ${res.user_id}: профиль рекламодателя будет создан автоматически при первой операции.`;
       return;
     }
-    info.textContent = `ID ${res.user_id} · @${res.advertiser.username || '—'} · Баланс: ${fmtNum(res.advertiser.ads_balance)} AC · Пополнено: ${fmtNum(
+    info.textContent = `ID ${res.user_id} · ${formatUsername(res.advertiser.username) || '—'} · Баланс: ${fmtNum(res.advertiser.ads_balance)} AC · Пополнено: ${fmtNum(
       res.advertiser.total_topped_up_ac
     )} AC`;
   }
 
-  // sign = +1 («+ Начислить AC») или −1 («− Списать AC»)
-  async function handleAdminAdjust(sign) {
-    const ident = $('adminUserIdInput').value.trim();
-    const raw = Number($('adminAmountInput').value);
+  // Сумма со знаком: положительная — начисление, отрицательная — списание
+  async function handleAdminAdjust() {
+    const raw = $('adminUserIdInput').value.trim();
+    const ident = /^\d+$/.test(raw) ? raw : formatUsername(raw);
+    const amount = Number($('adminAmountInput').value.trim().replace(',', '.'));
     const note = $('adminNoteInput').value.trim();
     if (!ident) return showToast(errText('INVALID_USER_ID'), 'error');
-    if (!Number.isFinite(raw) || raw <= 0) return showToast(errText('INVALID_AMOUNT'), 'error');
-    const amount = sign * Math.abs(raw);
-    const ok = await askConfirm(`${sign > 0 ? 'Начислить' : 'Списать'} ${fmtNum(Math.abs(amount))} AC: ${ident}?`);
-    if (!ok) return;
-    const res = await adminCall('adjust_balance', { user: ident, amount_ac: amount, note });
-    const applied = Math.abs(Number(res.applied_ac ?? amount));
-    showToast(
-      `${sign > 0 ? 'Начислено' : 'Списано'} ${fmtNum(applied)} AC${res.clamped ? ' (весь остаток)' : ''}. Новый баланс ${res.user_id}: ${fmtNum(res.balance_after)} AC`,
-      'gold'
-    );
-    $('adminAmountInput').value = '';
-    await handleAdminLookup();
-    if (res.user_id === currentUserId) loadAdsState(true);
+    if (!Number.isFinite(amount) || amount === 0) return showToast(errText('INVALID_AMOUNT'), 'error');
+
+    const btn = $('adminAdjustBtn');
+    if (btn.disabled) return;
+    btn.disabled = true; // защита от повторного начисления двойным нажатием
+    try {
+      const ok = await askConfirm(`${amount > 0 ? 'Начислить' : 'Списать'} ${fmtNum(Math.abs(amount))} AC: ${ident}?`);
+      if (!ok) return;
+      const res = await adminCall('adjust_balance', { user: ident, amount_ac: amount, note });
+      showToast(
+        `${amount > 0 ? 'Начислено' : 'Списано'} ${fmtNum(Math.abs(Number(res.applied_ac ?? amount)))} AC${
+          res.clamped ? ' (весь остаток)' : ''
+        }. Новый баланс ${res.user_id}: ${fmtNum(res.balance_after)} AC`,
+        'gold'
+      );
+      $('adminAmountInput').value = '';
+      await handleAdminLookup();
+      if (res.user_id === currentUserId) loadAdsState(true);
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   function updateAdminPubForm() {
@@ -1772,10 +1806,10 @@
     if (!ok) return;
     const res = await adminCall('admin_publish', {
       campaign_type: type,
-      title: $('adminPubTitleInput').value.trim(),
-      description: $('adminPubDescInput').value.trim(),
+      title: singleAt($('adminPubTitleInput').value.trim()),
+      description: singleAt($('adminPubDescInput').value.trim()),
       target_url: $('adminPubUrlInput').value.trim(),
-      tg_channel: $('adminPubChannelInput').value.trim(),
+      tg_channel: formatUsername($('adminPubChannelInput').value),
       target_count: count,
       vip_days: count,
       reward_credits: Number($('adminPubRewardInput').value || 0),
@@ -1953,10 +1987,8 @@
           await loadAdminDashboard();
         } else if (target.id === 'adminLookupBtn') {
           await handleAdminLookup();
-        } else if (target.id === 'adminAddBtn') {
-          await handleAdminAdjust(1);
-        } else if (target.id === 'adminSubBtn') {
-          await handleAdminAdjust(-1);
+        } else if (target.id === 'adminAdjustBtn') {
+          await handleAdminAdjust();
         } else if (target.id === 'adminPubBtn') {
           await handleAdminPublish();
         }
@@ -1973,6 +2005,7 @@
   applyTranslations();
   updateBalanceDisplays();
   updateAdminPubForm();
+  renderPaymentMethods();
 
   // Профиль только через сервер (/api/get-profile создаёт запись в advertisers service_role-ключом)
   async function loadProfile() {
@@ -1998,6 +2031,8 @@
 
 /* ===== «Правила и соглашения»: модальное окно с двумя вкладками (самодостаточный блок) ===== */
 (() => {
+  // ВРЕМЕННО СКРЫТО (вернуть в п. 5.2 после активации):
+  // 5.2. Исполнитель: Юрганов Максим Андреевич, ИНН 590205739467 (плательщик налога на профессиональный доход в соответствии с ФЗ-422). Связь с поддержкой: @CryptoBunkerGameBot.
   const LEGAL_TABS = [
     {
       id: 'terms',
@@ -2023,7 +2058,7 @@
 
 5. Ограничение ответственности
 5.1. Сервис предоставляется по принципу «как есть» («AS IS»). Администрация не гарантирует бесперебойную работу сторонних сервисов (включая Telegram, платёжные шлюзы и провайдеров связи) и не несёт ответственности за косвенные убытки Пользователя.
-5.2. Исполнитель: Юрганов Максим Андреевич, ИНН 590205739467 (плательщик налога на профессиональный доход в соответствии с ФЗ-422). Связь с поддержкой: @CryptoBunkerGameBot.`,
+5.2. Связь с Исполнителем и поддержка в Telegram: @CryptoBunkerGameBot.`,
     },
     {
       id: 'privacy',

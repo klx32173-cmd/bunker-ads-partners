@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261214d" />
+  <link rel="stylesheet" href="./style.css?v=20261217a" />
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -523,7 +523,7 @@
             <div id="sbpPayBox" class="hidden">
               <p class="method-desc">1 AC = 1 ₽. Оплата откроется на защищённой странице Robokassa (СБП и карты РФ). AC и бонусы начислятся автоматически после подтверждения платежа.</p>
               <div class="item-actions">
-                <button type="button" class="primary-btn" id="paySbpBtn">💳 Оплата по СБП / Картой РФ (Robokassa)</button>
+                <button type="button" class="primary-btn" id="paySbpBtn">💳 Оплата по СБП / Картой РФ (Robokassa) <span class="soon-badge hidden" id="paySbpSoonBadge">СКОРО</span></button>
               </div>
             </div>
             <button type="button" class="secondary-btn" id="payStarsFromSbpBtn" data-i18n="payStarsBtn">Оплатить через Telegram Stars</button>
@@ -601,11 +601,11 @@
           <div class="card">
             <div class="card-header">
               <span class="card-step gold">AC</span>
-              <h2 class="card-title">Ручное начисление / списание AC</h2>
+              <h2 class="card-title">Управление балансом рекламодателя (AC)</h2>
             </div>
             <div class="form-stack">
               <div class="field-group">
-                <label class="field-label" for="adminUserIdInput">Telegram ID или @username</label>
+                <label class="field-label" for="adminUserIdInput">@username или Telegram ID</label>
                 <div class="inline-form">
                   <input type="text" id="adminUserIdInput" class="input-control" placeholder="123456789 или @username" autocomplete="off" />
                   <button type="button" class="secondary-btn compact-btn" id="adminLookupBtn">Найти</button>
@@ -614,8 +614,8 @@
               <div id="adminUserInfo" class="method-desc"></div>
               <div class="two-col">
                 <div class="field-group">
-                  <label class="field-label" for="adminAmountInput">Сумма AC</label>
-                  <input type="number" id="adminAmountInput" class="input-control" min="1" step="1" placeholder="1000" />
+                  <label class="field-label" for="adminAmountInput">Сумма AC (минус — списание)</label>
+                  <input type="number" id="adminAmountInput" class="input-control" step="0.01" placeholder="1000 или -500" />
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="adminNoteInput">Комментарий</label>
@@ -623,8 +623,7 @@
                 </div>
               </div>
               <div class="item-actions">
-                <button type="button" class="gold-btn" id="adminAddBtn">+ Начислить AC</button>
-                <button type="button" class="danger-btn" id="adminSubBtn">− Списать AC</button>
+                <button type="button" class="gold-btn full-width" id="adminAdjustBtn">Начислить / Изменить баланс</button>
               </div>
             </div>
           </div>
@@ -705,7 +704,7 @@
       </section>
 
       <div style="text-align:center;padding:14px 0 8px;">
-        <button type="button" data-open-legal style="background:none;border:none;color:#cbd5e1;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 10px;">📜 Правила и соглашения / Реквизиты Исполнителя</button>
+        <button type="button" data-open-legal style="background:none;border:none;color:#cbd5e1;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 10px;">📜 Правила и соглашения / Связь: @CryptoBunkerGameBot</button>
       </div>
 
     </main>
@@ -737,6 +736,6 @@
   <!-- Тост-уведомления -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script src="./app.js?v=20261214d"></script>
+  <script src="./app.js?v=20261217a"></script>
 </body>
 </html>

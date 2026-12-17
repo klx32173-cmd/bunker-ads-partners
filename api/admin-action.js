@@ -159,6 +159,17 @@ export default async function handler(req, res) {
         return res.status(400).json({ ok: false, error: 'INVALID_AMOUNT' });
       }
 
+      // Начисляем только существующему пользователю (опечатка в ID не должна создавать «пустой» кошелёк)
+      const [advFound, userFound] = await Promise.all([
+        supabase.from('advertisers').select('user_id').eq('user_id', uid).maybeSingle(),
+        supabase.from('users').select('id').eq('id', uid).maybeSingle(),
+      ]);
+      if (advFound.error) throw advFound.error;
+      // username, найденный только через Telegram getChat, тоже считается подтверждённым
+      if (/^\d+$/.test(rawUser) && !advFound.data && !userFound.data) {
+        return res.status(404).json({ ok: false, error: 'USER_NOT_FOUND' });
+      }
+
       // запись в advertisers создаётся автоматически (если пользователя ещё нет — баланс стартует с 0)
       const advRow = await ensureAdvertiserRow(supabase, { id: uid, username: typedUsername });
 
